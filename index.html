@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kegel Exercise Journey - Build a Stronger Pelvic Floor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-card: #222222;
+            --accent-purple: #a78bfa;
+            --accent-teal: #5eead4;
+            --text-primary: #ffffff;
+            --text-secondary: #b4b4b4;
+            --text-muted: #6b6b6b;
+            --success: #34d399;
+            --border: #333333;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-purple);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+            color: white;
+            box-shadow: 0 10px 30px rgba(167, 139, 250, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(167, 139, 250, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 2px solid var(--accent-purple);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-purple);
+            transform: translateY(-2px);
+        }
+
+        .hero-gif {
+            margin-top: 3rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-gif img {
+            width: 100%;
+            border-radius: 20px;
+            opacity: 0.8;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Education Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 10px 30px rgba(167, 139, 250, 0.2);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            color: var(--accent-purple);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .benefit-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Program Section */
+        .program-filters {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--accent-purple);
+            color: white;
+            border-color: var(--accent-purple);
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .day-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-teal);
+            box-shadow: 0 10px 30px rgba(94, 234, 212, 0.2);
+        }
+
+        .day-card-header {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .day-number {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .day-card-gif {
+            width: 100%;
+            height: 200px;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .day-card-gif img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .day-card-content {
+            padding: 1.5rem;
+        }
+
+        .day-card-content h3 {
+            color: var(--accent-teal);
+            margin-bottom: 0.75rem;
+        }
+
+        .day-card-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .exercise-stats {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat {
+            flex: 1;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-purple);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* Progress Tracker */
+        .tracker-dashboard {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid var(--border);
+            margin-bottom: 3rem;
+        }
+
+        .progress-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .progress-bar-container {
+            background: var(--bg-secondary);
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-teal));
+            width: 40%;
+            transition: width 0.5s;
+            border-radius: 10px;
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .progress-stat {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 15px;
+        }
+
+        .progress-stat-value {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .progress-stat-label {
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* Calendar */
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .calendar-day:hover {
+            border-color: var(--accent-purple);
+        }
+
+        .calendar-day.completed {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+            color: white;
+        }
+
+        .calendar-day.completed::after {
+            content: '✓';
+            font-size: 1.5rem;
+        }
+
+        .calendar-day.today {
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 20px rgba(94, 234, 212, 0.3);
+        }
+
+        /* Quick Log */
+        .quick-log {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .quick-log h3 {
+            color: var(--accent-purple);
+            margin-bottom: 1.5rem;
+        }
+
+        .log-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.75rem;
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+        }
+
+        /* Tips & FAQ */
+        .faq-grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: var(--accent-purple);
+        }
+
+        .faq-question {
+            color: var(--accent-teal);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .faq-answer {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .tips-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .tips-list li {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: var(--bg-card);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-purple);
+            color: var(--text-secondary);
+        }
+
+        .tips-list li::before {
+            content: '💡 ';
+            margin-right: 0.5rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+            padding: 2rem;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-header h2 {
+            font-size: 2rem;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+            color: white;
+            background: none;
+            border: none;
+        }
+
+        .exercise-instructions {
+            margin: 2rem 0;
+        }
+
+        .instruction-step {
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent-teal);
+        }
+
+        .instruction-step h4 {
+            color: var(--accent-teal);
+            margin-bottom: 0.5rem;
+        }
+
+        .instruction-step p {
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-purple);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .calendar {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 0.5rem;
+            }
+
+            .tracker-dashboard {
+                padding: 1.5rem;
+            }
+
+            .modal-content {
+                margin: 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🌸 Kegel Journey</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#education">Learn</a></li>
+                <li><a href="#program">Program</a></li>
+                <li><a href="#tracker">Track</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1 class="fade-in">Build a Stronger Pelvic Floor with Daily Kegels</h1>
+            <p class="fade-in">A gentle, science-backed 30-day program to strengthen your pelvic floor muscles. Improve bladder control, boost confidence, and support your body's foundation—one day at a time.</p>
+            <div class="cta-buttons fade-in">
+                <a href="#program" class="btn btn-primary">Start 30-Day Journey</a>
+                <a href="#tracker" class="btn btn-secondary">Log Today's Session</a>
+            </div>
+            <div class="hero-gif fade-in">
+                <img src="https://via.placeholder.com/400x300/1a1a1a/a78bfa?text=Calm+Breathing+Animation" alt="Calm breathing visualization">
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">How Kegel Exercises Work</h2>
+            <p class="section-subtitle">Kegel exercises strengthen the pelvic floor muscles that support your bladder, bowel, and reproductive organs. These simple exercises can be done anywhere, anytime.</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">💧</div>
+                    <h3>Bladder Control</h3>
+                    <p>Reduce urinary incontinence and improve bladder control through targeted muscle strengthening.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">💪</div>
+                    <h3>Core Strength</h3>
+                    <p>Support your core stability and improve posture by strengthening your body's foundation.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">❤️</div>
+                    <h3>Intimacy & Confidence</h3>
+                    <p>Enhance intimate wellness and boost confidence in your body's capabilities.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🤱</div>
+                    <h3>Postpartum Recovery</h3>
+                    <p>Essential for recovery after childbirth, helping restore pelvic floor strength.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Section -->
+    <section id="program">
+        <div class="container">
+            <h2 class="section-title">Your 30-Day Kegel Program</h2>
+            <p class="section-subtitle">Follow this progressive program designed to gradually build strength and endurance. Each day builds on the previous one.</p>
+            
+            <div class="program-filters">
+                <button class="filter-btn active" data-week="all">All Days</button>
+                <button class="filter-btn" data-week="1">Week 1</button>
+                <button class="filter-btn" data-week="2">Week 2</button>
+                <button class="filter-btn" data-week="3">Week 3</button>
+                <button class="filter-btn" data-week="4">Week 4</button>
+            </div>
+
+            <div class="program-grid" id="programGrid">
+                <!-- Day 1 -->
+                <div class="day-card" data-day="1" data-week="1">
+                    <div class="day-card-header">
+                        <div class="day-number">Day 1</div>
+                    </div>
+                    <div class="day-card-gif">
+                        <img src="https://via.placeholder.com/300x200/222222/5eead4?text=Contract+Hold+Release" alt="Day 1 exercise">
+                    </div>
+                    <div class="day-card-content">
+                        <h3>Foundation Building</h3>
+                        <p>Learn to identify and engage your pelvic floor muscles with gentle contractions.</p>
+                        <div class="exercise-stats">
+                            <div class="stat">
+                                <div class="stat-value">10</div>
+                                <div class="stat-label">Reps</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">3s</div>
+                                <div class="stat-label">Hold</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">3s</div>
+                                <div class="stat-label">Rest</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="day-card" data-day="2" data-week="1">
+                    <div class="day-card-header">
+                        <div class="day-number">Day 2</div>
+                    </div>
+                    <div class="day-card-gif">
+                        <img src="https://via.placeholder.com/300x200/222222/a78bfa?text=Gentle+Pulses" alt="Day 2 exercise">
+                    </div>
+                    <div class="day-card-content">
+                        <h3>Gentle Progression</h3>
+                        <p>Continue building awareness with slightly longer holds and controlled breathing.</p>
+                        <div class="exercise-stats">
+                            <div class="stat">
+                                <div class="stat-value">10</div>
+                                <div class="stat-label">Reps</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4s</div>
+                                <div class="stat-label">Hold</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4s</div>
+                                <div class="stat-label">Rest</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="day-card" data-day="3" data-week="1">
+                    <div class="day-card-header">
+                        <div class="day-number">Day 3</div>
+                    </div>
+                    <div class="day-card-gif">
+                        <img src="https://via.placeholder.com/300x200/222222/5eead4?text=Steady+Rhythm" alt="Day 3 exercise">
+                    </div>
+                    <div class="day-card-content">
+                        <h3>Building Rhythm</h3>
+                        <p>Establish a steady rhythm with your contractions and releases.</p>
+                        <div class="exercise-stats">
+                            <div class="stat">
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">Reps</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4s</div>
+                                <div class="stat-label">Hold</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4s</div>
+                                <div class="stat-label">Rest</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 4 -->
+                <div class="day-card" data-day="4" data-week="1">
+                    <div class="day-card-header">
+                        <div class="day-number">Day 4</div>
+                    </div>
+                    <div class="day-card-gif">
+                        <img src="https://via.placeholder.com/300x200/222222/a78bfa?text=Strength+Building" alt="Day 4 exercise">
+                    </div>
+                    <div class="day-card-content">
+                        <h3>Strength Focus</h3>
+                        <p>Increase hold time to build endurance in your pelvic floor muscles.</p>
+                        <div class="exercise-stats">
+                            <div class="stat">
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">Reps</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">5s</div>
+                                <div class="stat-label">Hold</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">5s</div>
+                                <div class="stat-label">Rest</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 5 -->
+                <div class="day-card" data-day="5" data-week="1">
+                    <div class="day-card-header">
+                        <div class="day-number">Day 5</div>
+                    </div>
+                    <div class="day-card-gif">
+                        <img src="https://via.placeholder.com/300x200/222222/5eead4?text=Controlled+Flow" alt="Day 5 exercise">
+                    </div>
+                    <div class="day-card-content">
+                        <h3>Controlled Movement</h3>
+                        <p>Focus on smooth, controlled contractions with mindful breathing.</p>
+                        <div class="exercise-stats">
+                            <div class="stat">
+                                <div class="stat-value">15</div>
+                                <div class="stat-label">Reps</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">5s</div>
+                                <div class="stat-label">Hold</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">5s</div>
+                                <div class="stat-label">Rest</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 6 -->
+                <div class="day-card" data-day="6" data-week="1">
+                    <div class="day-card-header">
+                        <div class="day-number">Day 6</div>
+                    </div>
+                    <div class="day-card-gif">
+                        <img src="https://via.placeholder.com/300x200/222222/a78bfa?text=Week+1+Peak" alt="Day 6 exercise">
+                    </div>
+                    <div class="day-card-content">
+                        <h3>Week 1 Peak</h3>
+                        <p>Challenge yourself with longer holds while maintaining proper form.</p>
+                        <div class="exercise-stats">
+                            <div class="stat">
+                                <div class="stat-value">15</div>
+                                <div class="stat-label">Reps</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">6s</div>
+                                <div class="stat-label">Hold</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">6s</div>
+                                <div class="stat-label">Rest</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 7 -->
+                <div class="day-card" data-day="7" data-week="1">
+                    <div class="day-card-header">
+                        <div class="day-number">Day 7</div>
+                    </div>
+                    <div class="day-card-gif">
+                        <img src="https://via.placeholder.com/300x200/222222/5eead4?text=Rest+&+Reflect" alt="Day 7 rest">
+                    </div>
+                    <div class="day-card-content">
+                        <h3>Rest & Reflect</h3>
+                        <p>Light practice day. Reflect on your progress and prepare for week 2.</p>
+                        <div class="exercise-stats">
+                            <div class="stat">
+                                <div class="stat-value">10</div>
+                                <div class="stat-label">Reps</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">5s</div>
+                                <div class="stat-label">Hold</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">5s</div>
+                                <div class="stat-label">Rest</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Week 2 Days (8-14) -->
+                <div class="day-card" data-day="8" data-week="2">
+                    <div class="day-card-header">
+                        <div class="day-number">Day 8</div>
+                    </div>
+                    <div class="day-card-gif">
+                        <img src="https://via.placeholder.com/300x200/222222/a78bfa?text=Week+2+Start" alt="Day 8 exercise">
+                    </div>
+                    <div class="day-card-content">
+                        <h3>Endurance Building</h3>
+                        <p>Begin week 2 with increased repetitions and sustained holds.</p>
+                        <div class="exercise-stats">
+                            <div class="stat">
+                                <div class="stat-value">15</div>
+                                <div class="stat-label">Reps</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">6s</div>
+                                <div class="stat-label">Hold</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">5s</div>
+                                <div class="stat-label">Rest</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Continue pattern for remaining days... -->
+                <!-- Days 9-30 would follow similar structure with progressive difficulty -->
+                
+                <!-- Day 15 (Week 3 start) -->
+                <div class="day-card" data-day="15" data-week="3">
+                    <div class="day-card-header">
+                        <div class="day-number">Day 15</div>
+                    </div>
+                    <div class="day-card-gif">
+                        <img src="https://via.placeholder.com/300x200/222222/5eead4?text=Halfway+Point" alt="Day 15 exercise">
+                    </div>
+                    <div class="day-card-content">
+                        <h3>Halfway Milestone</h3>
+                        <p>You're halfway there! Advanced holds with controlled breathing.</p>
+                        <div class="exercise-stats">
+                            <div class="stat">
+                                <div class="stat-value">20</div>
+                                <div class="stat-label">Reps</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">8s</div>
+                                <div class="stat-label">Hold</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">6s</div>
+                                <div class="stat-label">Rest</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 22 (Week 4 start) -->
+                <div class="day-card" data-day="22" data-week="4">
+                    <div class="day-card-header">
+                        <div class="day-number">Day 22</div>
+                    </div>
+                    <div class="day-card-gif">
+                        <img src="https://via.placeholder.com/300x200/222222/a78bfa?text=Final+Week" alt="Day 22 exercise">
+                    </div>
+                    <div class="day-card-content">
+                        <h3>Final Week Push</h3>
+                        <p>Enter the final week with maximum endurance and strength.</p>
+                        <div class="exercise-stats">
+                            <div class="stat">
+                                <div class="stat-value">25</div>
+                                <div class="stat-label">Reps</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">10s</div>
+                                <div class="stat-label">Hold</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">6s</div>
+                                <div class="stat-label">Rest</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 30 -->
+                <div class="day-card" data-day="30" data-week="4">
+                    <div class="day-card-header">
+                        <div class="day-number">Day 30</div>
+                    </div>
+                    <div class="day-card-gif">
+                        <img src="https://via.placeholder.com/300x200/222222/5eead4?text=Completion!" alt="Day 30 celebration">
+                    </div>
+                    <div class="day-card-content">
+                        <h3>Journey Complete! 🎉</h3>
+                        <p>Congratulations! You've completed the 30-day journey. Maintain your strength!</p>
+                        <div class="exercise-stats">
+                            <div class="stat">
+                                <div class="stat-value">30</div>
+                                <div class="stat-label">Reps</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">10s</div>
+                                <div class="stat-label">Hold</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">5s</div>
+                                <div class="stat-label">Rest</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Tracker -->
+    <section id="tracker">
+        <div class="container">
+            <h2 class="section-title">Track Your Journey</h2>
+            <p class="section-subtitle">Monitor your progress and stay motivated with daily tracking.</p>
+
+            <div class="tracker-dashboard">
+                <div class="progress-header">
+                    <h3>Your Progress</h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">12 of 30 days completed</p>
+                </div>
+
+                <div class="progress-stats">
+                    <div class="progress-stat">
+                        <div class="progress-stat-value">12</div>
+                        <div class="progress-stat-label">Days Completed</div>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="progress-stat-value">5</div>
+                        <div class="progress-stat-label">Current Streak</div>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="progress-stat-value">18</div>
+                        <div class="progress-stat-label">Days Remaining</div>
+                    </div>
+                </div>
+
+                <div class="calendar" id="calendar">
+                    <!-- Calendar days will be generated by JavaScript -->
+                </div>
+
+                <div class="quick-log">
+                    <h3>Log Today's Session</h3>
+                    <form class="log-form" id="logForm">
+                        <div class="form-group">
+                            <label>Duration (minutes)</label>
+                            <input type="number" placeholder="5" min="1" max="30">
+                        </div>
+                        <div class="form-group">
+                            <label>Difficulty Level</label>
+                            <select style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; color: var(--text-primary);">
+                                <option>Easy</option>
+                                <option>Moderate</option>
+                                <option>Challenging</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Notes (optional)</label>
+                            <textarea rows="3" placeholder="How did today's session feel?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Mark as Completed ✓</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips & FAQ -->
+    <section id="faq">
+        <div class="container">
+            <h2 class="section-title">Tips & Frequently Asked Questions</h2>
+            <p class="section-subtitle">Everything you need to know to succeed in your Kegel journey.</p>
+
+            <h3 style="color: var(--accent-purple); margin-top: 3rem; margin-bottom: 1.5rem; font-size: 1.5rem;">Quick Tips</h3>
+            <ul class="tips-list">
+                <li>Start slowly and focus on proper form rather than quantity</li>
+                <li>Breathe normally during exercises—don't hold your breath</li>
+                <li>Practice at the same time each day to build a habit</li>
+                <li>Don't tighten your abdomen, thighs, or buttocks—isolate the pelvic floor</li>
+                <li>Be patient—results typically appear after 4-6 weeks of consistent practice</li>
+                <li>If you feel pain, stop and consult a healthcare provider</li>
+            </ul>
+
+            <h3 style="color: var(--accent-purple); margin-top: 3rem; margin-bottom: 1.5rem; font-size: 1.5rem;">Common Questions</h3>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">How do I find the right muscles?</div>
+                    <div class="faq-answer">
+                        Try stopping urination midstream—the muscles you use are your pelvic floor muscles. However, don't make this a regular practice. Once you've identified them, practice Kegels while sitting, standing, or lying down.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How often should I do Kegel exercises?</div>
+                    <div class="faq-answer">
+                        Aim for at least one session per day, following the program guidelines. Consistency is more important than intensity. As you progress, you can add a second session, but avoid overdoing it.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">When will I see results?</div>
+                    <div class="faq-answer">
+                        Most people notice improvements in bladder control and muscle strength after 4-6 weeks of consistent practice. Some may see results sooner, while others may take up to 3 months. Patience and consistency are key.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Can I overdo Kegel exercises?</div>
+                    <div class="faq-answer">
+                        Yes, overdoing Kegels can lead to muscle fatigue and tension. Stick to the recommended repetitions and rest days. If you experience pain, cramping, or discomfort, reduce the intensity and consult a healthcare provider.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Are Kegels only for women?</div>
+                    <div class="faq-answer">
+                        No! Kegel exercises benefit everyone. Men can improve bladder control, support prostate health, and enhance intimate wellness through regular pelvic floor strengthening.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What if I'm not sure I'm doing them correctly?</div>
+                    <div class="faq-answer">
+                        If you're unsure about your technique, consult a pelvic floor physical therapist. They can provide personalized guidance and ensure you're engaging the correct muscles effectively.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Exercise Details -->
+    <div class="modal" id="exerciseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+                <h2 id="modalTitle">Day 1: Foundation Building</h2>
+            </div>
+            <div class="modal-body">
+                <div class="day-card-gif" style="margin-bottom: 2rem;">
+                    <img id="modalGif" src="https://via.placeholder.com/600x400/222222/5eead4?text=Exercise+Demo" alt="Exercise demonstration">
+                </div>
+
+                <div class="exercise-instructions">
+                    <h3 style="color: var(--accent-teal); margin-bottom: 1rem;">Step-by-Step Instructions</h3>
+                    
+                    <div class="instruction-step">
+                        <h4>Step 1: Find a Comfortable Position</h4>
+                        <p>Sit, stand, or lie down in a comfortable position. Relax your body and focus on your breathing.</p>
+                    </div>
+
+                    <div class="instruction-step">
+                        <h4>Step 2: Identify Your Pelvic Floor</h4>
+                        <p>Imagine you're trying to stop the flow of urine. The muscles you engage are your pelvic floor muscles.</p>
+                    </div>
+
+                    <div class="instruction-step">
+                        <h4>Step 3: Contract and Hold</h4>
+                        <p>Tighten your pelvic floor muscles and hold for the recommended time. Keep breathing normally—don't hold your breath.</p>
+                    </div>
+
+                    <div class="instruction-step">
+                        <h4>Step 4: Release and Rest</h4>
+                        <p>Fully relax your muscles for the rest period. This is just as important as the contraction.</p>
+                    </div>
+
+                    <div class="instruction-step">
+                        <h4>Step 5: Repeat</h4>
+                        <p>Complete the recommended number of repetitions, maintaining proper form throughout.</p>
+                    </div>
+                </div>
+
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 10px; margin-top: 2rem;">
+                    <h4 style="color: var(--accent-purple); margin-bottom: 1rem;">Important Reminders</h4>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li>✓ Breathe normally throughout the exercise</li>
+                        <li>✓ Keep your abdomen, thighs, and buttocks relaxed</li>
+                        <li>✓ Focus on isolating the pelvic floor muscles</li>
+                        <li>✓ Stop if you experience any pain or discomfort</li>
+                    </ul>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-top: 2rem;" onclick="markComplete()">
+                    Mark Day as Completed ✓
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo" style="margin-bottom: 1rem;">🌸 Kegel Journey</div>
+                <p>Empowering you to build a stronger foundation, one day at a time.</p>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#education">Learn</a>
+                    <a href="#program">Program</a>
+                    <a href="#tracker">Track</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                <p style="margin-top: 2rem; color: var(--text-muted); font-size: 0.9rem;">
+                    © 2024 Kegel Journey. For educational purposes only. Consult a healthcare provider before starting any new exercise program.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Generate calendar
+        function generateCalendar() {
+            const calendar = document.getElementById('calendar');
+            const completedDays = [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12]; // Example completed days
+            const today = 12;
+
+            for (let i = 1; i <= 30; i++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day';
+                day.textContent = i;
+                
+                if (completedDays.includes(i)) {
+                    day.classList.add('completed');
+                    day.textContent = '';
+                }
+                
+                if (i === today) {
+                    day.classList.add('today');
+                }
+                
+                calendar.appendChild(day);
+            }
+        }
+
+        // Filter program by week
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const week = this.dataset.week;
+                const cards = document.querySelectorAll('.day-card');
+                
+                cards.forEach(card => {
+                    if (week === 'all' || card.dataset.week === week) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Open exercise modal
+        document.querySelectorAll('.day-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const day = this.dataset.day;
+                const title = this.querySelector('h3').textContent;
+                document.getElementById('modalTitle').textContent = `Day ${day}: ${title}`;
+                document.getElementById('exerciseModal').classList.add('active');
+            });
+        });
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('exerciseModal').classList.remove('active');
+        }
+
+        // Mark complete
+        function markComplete() {
+            alert('Great job! Day marked as completed. Keep up the excellent work! 🎉');
+            closeModal();
+        }
+
+        // Form submission
+        document.getElementById('logForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Session logged successfully! Keep up the great work! 💪');
+            this.reset();
+        });
+
+        // Initialize
+        generateCalendar();
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Close modal on outside click
+        document.getElementById('exerciseModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
