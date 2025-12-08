@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kegel Exercise Journey - Build a Stronger Pelvic Floor</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         * {
             margin: 0;
@@ -64,6 +65,7 @@
             display: flex;
             gap: 2rem;
             list-style: none;
+            align-items: center;
         }
 
         .nav-links a {
@@ -74,6 +76,100 @@
 
         .nav-links a:hover {
             color: var(--accent-purple);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-email {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .btn-logout {
+            padding: 0.5rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            border-color: var(--accent-purple);
+            color: var(--accent-purple);
+        }
+
+        /* Auth Modal */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .auth-modal.active {
+            display: flex;
+        }
+
+        .auth-content {
+            background: var(--bg-card);
+            border-radius: 20px;
+            max-width: 450px;
+            width: 100%;
+            padding: 3rem;
+            border: 1px solid var(--border);
+        }
+
+        .auth-content h2 {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 0.75rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            background: var(--accent-purple);
+            color: white;
+            border-color: var(--accent-purple);
         }
 
         /* Container */
@@ -264,12 +360,31 @@
             border: 1px solid var(--border);
             transition: all 0.3s;
             cursor: pointer;
+            position: relative;
         }
 
         .day-card:hover {
             transform: translateY(-5px);
             border-color: var(--accent-teal);
             box-shadow: 0 10px 30px rgba(94, 234, 212, 0.2);
+        }
+
+        .day-card.completed::after {
+            content: '✓';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--success);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(52, 211, 153, 0.4);
         }
 
         .day-card-header {
@@ -364,7 +479,7 @@
         .progress-bar {
             height: 100%;
             background: linear-gradient(90deg, var(--accent-purple), var(--accent-teal));
-            width: 40%;
+            width: 0%;
             transition: width 0.5s;
             border-radius: 10px;
         }
@@ -468,7 +583,8 @@
         }
 
         .form-group input,
-        .form-group textarea {
+        .form-group textarea,
+        .form-group select {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 10px;
@@ -478,7 +594,8 @@
         }
 
         .form-group input:focus,
-        .form-group textarea:focus {
+        .form-group textarea:focus,
+        .form-group select:focus {
             outline: none;
             border-color: var(--accent-purple);
         }
@@ -606,6 +723,21 @@
             color: var(--text-secondary);
         }
 
+        /* Loading Spinner */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: var(--accent-purple);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
         /* Footer */
         footer {
             background: var(--bg-secondary);
@@ -675,6 +807,10 @@
             .modal-content {
                 margin: 1rem;
             }
+
+            .auth-content {
+                padding: 2rem;
+            }
         }
 
         /* Animations */
@@ -697,6 +833,24 @@
         html {
             scroll-behavior: smooth;
         }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .success-message {
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            color: var(--success);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
     </style>
 </head>
 <body>
@@ -711,8 +865,61 @@
                 <li><a href="#tracker">Track</a></li>
                 <li><a href="#faq">FAQ</a></li>
             </ul>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span class="user-email" id="userEmail"></span>
+                <button class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
         </div>
     </nav>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-content">
+            <h2>Welcome to Kegel Journey</h2>
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</div>
+            </div>
+            
+            <div id="authError" class="error-message" style="display: none;"></div>
+            
+            <!-- Login Form -->
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <span id="loginBtnText">Login</span>
+                    <span id="loginSpinner" class="loading" style="display: none;"></span>
+                </button>
+            </form>
+
+            <!-- Signup Form -->
+            <form class="auth-form" id="signupForm" style="display: none;">
+                <div class="form-group">
+                    <label>Display Name</label>
+                    <input type="text" id="signupName" required placeholder="Your Name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" required placeholder="••••••••" minlength="6">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <span id="signupBtnText">Create Account</span>
+                    <span id="signupSpinner" class="loading" style="display: none;"></span>
+                </button>
+            </form>
+        </div>
+    </div>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
@@ -775,316 +982,7 @@
             </div>
 
             <div class="program-grid" id="programGrid">
-                <!-- Day 1 -->
-                <div class="day-card" data-day="1" data-week="1">
-                    <div class="day-card-header">
-                        <div class="day-number">Day 1</div>
-                    </div>
-                    <div class="day-card-gif">
-                        <img src="https://via.placeholder.com/300x200/222222/5eead4?text=Contract+Hold+Release" alt="Day 1 exercise">
-                    </div>
-                    <div class="day-card-content">
-                        <h3>Foundation Building</h3>
-                        <p>Learn to identify and engage your pelvic floor muscles with gentle contractions.</p>
-                        <div class="exercise-stats">
-                            <div class="stat">
-                                <div class="stat-value">10</div>
-                                <div class="stat-label">Reps</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">3s</div>
-                                <div class="stat-label">Hold</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">3s</div>
-                                <div class="stat-label">Rest</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Day 2 -->
-                <div class="day-card" data-day="2" data-week="1">
-                    <div class="day-card-header">
-                        <div class="day-number">Day 2</div>
-                    </div>
-                    <div class="day-card-gif">
-                        <img src="https://via.placeholder.com/300x200/222222/a78bfa?text=Gentle+Pulses" alt="Day 2 exercise">
-                    </div>
-                    <div class="day-card-content">
-                        <h3>Gentle Progression</h3>
-                        <p>Continue building awareness with slightly longer holds and controlled breathing.</p>
-                        <div class="exercise-stats">
-                            <div class="stat">
-                                <div class="stat-value">10</div>
-                                <div class="stat-label">Reps</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">4s</div>
-                                <div class="stat-label">Hold</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">4s</div>
-                                <div class="stat-label">Rest</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Day 3 -->
-                <div class="day-card" data-day="3" data-week="1">
-                    <div class="day-card-header">
-                        <div class="day-number">Day 3</div>
-                    </div>
-                    <div class="day-card-gif">
-                        <img src="https://via.placeholder.com/300x200/222222/5eead4?text=Steady+Rhythm" alt="Day 3 exercise">
-                    </div>
-                    <div class="day-card-content">
-                        <h3>Building Rhythm</h3>
-                        <p>Establish a steady rhythm with your contractions and releases.</p>
-                        <div class="exercise-stats">
-                            <div class="stat">
-                                <div class="stat-value">12</div>
-                                <div class="stat-label">Reps</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">4s</div>
-                                <div class="stat-label">Hold</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">4s</div>
-                                <div class="stat-label">Rest</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Day 4 -->
-                <div class="day-card" data-day="4" data-week="1">
-                    <div class="day-card-header">
-                        <div class="day-number">Day 4</div>
-                    </div>
-                    <div class="day-card-gif">
-                        <img src="https://via.placeholder.com/300x200/222222/a78bfa?text=Strength+Building" alt="Day 4 exercise">
-                    </div>
-                    <div class="day-card-content">
-                        <h3>Strength Focus</h3>
-                        <p>Increase hold time to build endurance in your pelvic floor muscles.</p>
-                        <div class="exercise-stats">
-                            <div class="stat">
-                                <div class="stat-value">12</div>
-                                <div class="stat-label">Reps</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">5s</div>
-                                <div class="stat-label">Hold</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">5s</div>
-                                <div class="stat-label">Rest</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Day 5 -->
-                <div class="day-card" data-day="5" data-week="1">
-                    <div class="day-card-header">
-                        <div class="day-number">Day 5</div>
-                    </div>
-                    <div class="day-card-gif">
-                        <img src="https://via.placeholder.com/300x200/222222/5eead4?text=Controlled+Flow" alt="Day 5 exercise">
-                    </div>
-                    <div class="day-card-content">
-                        <h3>Controlled Movement</h3>
-                        <p>Focus on smooth, controlled contractions with mindful breathing.</p>
-                        <div class="exercise-stats">
-                            <div class="stat">
-                                <div class="stat-value">15</div>
-                                <div class="stat-label">Reps</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">5s</div>
-                                <div class="stat-label">Hold</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">5s</div>
-                                <div class="stat-label">Rest</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Day 6 -->
-                <div class="day-card" data-day="6" data-week="1">
-                    <div class="day-card-header">
-                        <div class="day-number">Day 6</div>
-                    </div>
-                    <div class="day-card-gif">
-                        <img src="https://via.placeholder.com/300x200/222222/a78bfa?text=Week+1+Peak" alt="Day 6 exercise">
-                    </div>
-                    <div class="day-card-content">
-                        <h3>Week 1 Peak</h3>
-                        <p>Challenge yourself with longer holds while maintaining proper form.</p>
-                        <div class="exercise-stats">
-                            <div class="stat">
-                                <div class="stat-value">15</div>
-                                <div class="stat-label">Reps</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">6s</div>
-                                <div class="stat-label">Hold</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">6s</div>
-                                <div class="stat-label">Rest</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Day 7 -->
-                <div class="day-card" data-day="7" data-week="1">
-                    <div class="day-card-header">
-                        <div class="day-number">Day 7</div>
-                    </div>
-                    <div class="day-card-gif">
-                        <img src="https://via.placeholder.com/300x200/222222/5eead4?text=Rest+&+Reflect" alt="Day 7 rest">
-                    </div>
-                    <div class="day-card-content">
-                        <h3>Rest & Reflect</h3>
-                        <p>Light practice day. Reflect on your progress and prepare for week 2.</p>
-                        <div class="exercise-stats">
-                            <div class="stat">
-                                <div class="stat-value">10</div>
-                                <div class="stat-label">Reps</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">5s</div>
-                                <div class="stat-label">Hold</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">5s</div>
-                                <div class="stat-label">Rest</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Week 2 Days (8-14) -->
-                <div class="day-card" data-day="8" data-week="2">
-                    <div class="day-card-header">
-                        <div class="day-number">Day 8</div>
-                    </div>
-                    <div class="day-card-gif">
-                        <img src="https://via.placeholder.com/300x200/222222/a78bfa?text=Week+2+Start" alt="Day 8 exercise">
-                    </div>
-                    <div class="day-card-content">
-                        <h3>Endurance Building</h3>
-                        <p>Begin week 2 with increased repetitions and sustained holds.</p>
-                        <div class="exercise-stats">
-                            <div class="stat">
-                                <div class="stat-value">15</div>
-                                <div class="stat-label">Reps</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">6s</div>
-                                <div class="stat-label">Hold</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">5s</div>
-                                <div class="stat-label">Rest</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Continue pattern for remaining days... -->
-                <!-- Days 9-30 would follow similar structure with progressive difficulty -->
-                
-                <!-- Day 15 (Week 3 start) -->
-                <div class="day-card" data-day="15" data-week="3">
-                    <div class="day-card-header">
-                        <div class="day-number">Day 15</div>
-                    </div>
-                    <div class="day-card-gif">
-                        <img src="https://via.placeholder.com/300x200/222222/5eead4?text=Halfway+Point" alt="Day 15 exercise">
-                    </div>
-                    <div class="day-card-content">
-                        <h3>Halfway Milestone</h3>
-                        <p>You're halfway there! Advanced holds with controlled breathing.</p>
-                        <div class="exercise-stats">
-                            <div class="stat">
-                                <div class="stat-value">20</div>
-                                <div class="stat-label">Reps</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">8s</div>
-                                <div class="stat-label">Hold</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">6s</div>
-                                <div class="stat-label">Rest</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Day 22 (Week 4 start) -->
-                <div class="day-card" data-day="22" data-week="4">
-                    <div class="day-card-header">
-                        <div class="day-number">Day 22</div>
-                    </div>
-                    <div class="day-card-gif">
-                        <img src="https://via.placeholder.com/300x200/222222/a78bfa?text=Final+Week" alt="Day 22 exercise">
-                    </div>
-                    <div class="day-card-content">
-                        <h3>Final Week Push</h3>
-                        <p>Enter the final week with maximum endurance and strength.</p>
-                        <div class="exercise-stats">
-                            <div class="stat">
-                                <div class="stat-value">25</div>
-                                <div class="stat-label">Reps</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">10s</div>
-                                <div class="stat-label">Hold</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">6s</div>
-                                <div class="stat-label">Rest</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Day 30 -->
-                <div class="day-card" data-day="30" data-week="4">
-                    <div class="day-card-header">
-                        <div class="day-number">Day 30</div>
-                    </div>
-                    <div class="day-card-gif">
-                        <img src="https://via.placeholder.com/300x200/222222/5eead4?text=Completion!" alt="Day 30 celebration">
-                    </div>
-                    <div class="day-card-content">
-                        <h3>Journey Complete! 🎉</h3>
-                        <p>Congratulations! You've completed the 30-day journey. Maintain your strength!</p>
-                        <div class="exercise-stats">
-                            <div class="stat">
-                                <div class="stat-value">30</div>
-                                <div class="stat-label">Reps</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">10s</div>
-                                <div class="stat-label">Hold</div>
-                            </div>
-                            <div class="stat">
-                                <div class="stat-value">5s</div>
-                                <div class="stat-label">Rest</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <!-- Days will be generated by JavaScript -->
             </div>
         </div>
     </section>
@@ -1101,20 +999,20 @@
                     <div class="progress-bar-container">
                         <div class="progress-bar" id="progressBar"></div>
                     </div>
-                    <p style="color: var(--text-secondary); margin-top: 1rem;">12 of 30 days completed</p>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;" id="progressText">0 of 30 days completed</p>
                 </div>
 
                 <div class="progress-stats">
                     <div class="progress-stat">
-                        <div class="progress-stat-value">12</div>
+                        <div class="progress-stat-value" id="daysCompleted">0</div>
                         <div class="progress-stat-label">Days Completed</div>
                     </div>
                     <div class="progress-stat">
-                        <div class="progress-stat-value">5</div>
+                        <div class="progress-stat-value" id="currentStreak">0</div>
                         <div class="progress-stat-label">Current Streak</div>
                     </div>
                     <div class="progress-stat">
-                        <div class="progress-stat-value">18</div>
+                        <div class="progress-stat-value" id="daysRemaining">30</div>
                         <div class="progress-stat-label">Days Remaining</div>
                     </div>
                 </div>
@@ -1127,12 +1025,16 @@
                     <h3>Log Today's Session</h3>
                     <form class="log-form" id="logForm">
                         <div class="form-group">
+                            <label>Day Number</label>
+                            <input type="number" id="logDayNumber" placeholder="1-30" min="1" max="30" required>
+                        </div>
+                        <div class="form-group">
                             <label>Duration (minutes)</label>
-                            <input type="number" placeholder="5" min="1" max="30">
+                            <input type="number" id="logDuration" placeholder="5" min="1" max="30">
                         </div>
                         <div class="form-group">
                             <label>Difficulty Level</label>
-                            <select style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; color: var(--text-primary);">
+                            <select id="logDifficulty">
                                 <option>Easy</option>
                                 <option>Moderate</option>
                                 <option>Challenging</option>
@@ -1140,9 +1042,12 @@
                         </div>
                         <div class="form-group">
                             <label>Notes (optional)</label>
-                            <textarea rows="3" placeholder="How did today's session feel?"></textarea>
+                            <textarea id="logNotes" rows="3" placeholder="How did today's session feel?"></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">Mark as Completed ✓</button>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <span id="logBtnText">Mark as Completed ✓</span>
+                            <span id="logSpinner" class="loading" style="display: none;"></span>
+                        </button>
                     </form>
                 </div>
             </div>
@@ -1239,17 +1144,17 @@
 
                     <div class="instruction-step">
                         <h4>Step 3: Contract and Hold</h4>
-                        <p>Tighten your pelvic floor muscles and hold for the recommended time. Keep breathing normally—don't hold your breath.</p>
+                        <p id="modalHoldTime">Tighten your pelvic floor muscles and hold for the recommended time. Keep breathing normally—don't hold your breath.</p>
                     </div>
 
                     <div class="instruction-step">
                         <h4>Step 4: Release and Rest</h4>
-                        <p>Fully relax your muscles for the rest period. This is just as important as the contraction.</p>
+                        <p id="modalRestTime">Fully relax your muscles for the rest period. This is just as important as the contraction.</p>
                     </div>
 
                     <div class="instruction-step">
                         <h4>Step 5: Repeat</h4>
-                        <p>Complete the recommended number of repetitions, maintaining proper form throughout.</p>
+                        <p id="modalReps">Complete the recommended number of repetitions, maintaining proper form throughout.</p>
                     </div>
                 </div>
 
@@ -1263,7 +1168,7 @@
                     </ul>
                 </div>
 
-                <button class="btn btn-primary" style="width: 100%; margin-top: 2rem;" onclick="markComplete()">
+                <button class="btn btn-primary" id="modalCompleteBtn" style="width: 100%; margin-top: 2rem;" onclick="markCompleteFromModal()">
                     Mark Day as Completed ✓
                 </button>
             </div>
@@ -1293,29 +1198,341 @@
     </footer>
 
     <script>
-        // Generate calendar
-        function generateCalendar() {
-            const calendar = document.getElementById('calendar');
-            const completedDays = [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12]; // Example completed days
-            const today = 12;
+        // IMPORTANT: Replace these with your actual Supabase credentials
+        const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+        const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+        
+        // Initialize Supabase client
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
+        let currentUser = null;
+        let currentDayForModal = null;
 
+        // Exercise program data
+        const exerciseProgram = [
+            { day: 1, week: 1, title: "Foundation Building", description: "Learn to identify and engage your pelvic floor muscles with gentle contractions.", reps: 10, hold: 3, rest: 3 },
+            { day: 2, week: 1, title: "Gentle Progression", description: "Continue building awareness with slightly longer holds and controlled breathing.", reps: 10, hold: 4, rest: 4 },
+            { day: 3, week: 1, title: "Building Rhythm", description: "Establish a steady rhythm with your contractions and releases.", reps: 12, hold: 4, rest: 4 },
+            { day: 4, week: 1, title: "Strength Focus", description: "Increase hold time to build endurance in your pelvic floor muscles.", reps: 12, hold: 5, rest: 5 },
+            { day: 5, week: 1, title: "Controlled Movement", description: "Focus on smooth, controlled contractions with mindful breathing.", reps: 15, hold: 5, rest: 5 },
+            { day: 6, week: 1, title: "Week 1 Peak", description: "Challenge yourself with longer holds while maintaining proper form.", reps: 15, hold: 6, rest: 6 },
+            { day: 7, week: 1, title: "Rest & Reflect", description: "Light practice day. Reflect on your progress and prepare for week 2.", reps: 10, hold: 5, rest: 5 },
+            { day: 8, week: 2, title: "Endurance Building", description: "Begin week 2 with increased repetitions and sustained holds.", reps: 15, hold: 6, rest: 5 },
+            { day: 9, week: 2, title: "Steady Progress", description: "Maintain consistency with your practice and focus on form.", reps: 15, hold: 6, rest: 5 },
+            { day: 10, week: 2, title: "Strength Increase", description: "Push your limits with longer hold times.", reps: 18, hold: 7, rest: 5 },
+            { day: 11, week: 2, title: "Muscle Memory", description: "Your body is learning the pattern. Stay consistent.", reps: 18, hold: 7, rest: 5 },
+            { day: 12, week: 2, title: "Power Building", description: "Increase intensity while maintaining control.", reps: 20, hold: 7, rest: 6 },
+            { day: 13, week: 2, title: "Week 2 Challenge", description: "Test your endurance with extended holds.", reps: 20, hold: 8, rest: 6 },
+            { day: 14, week: 2, title: "Recovery Day", description: "Lighter session to allow muscle recovery.", reps: 15, hold: 6, rest: 5 },
+            { day: 15, week: 3, title: "Halfway Milestone", description: "You're halfway there! Advanced holds with controlled breathing.", reps: 20, hold: 8, rest: 6 },
+            { day: 16, week: 3, title: "Advanced Strength", description: "Continue building on your progress with increased difficulty.", reps: 20, hold: 8, rest: 6 },
+            { day: 17, week: 3, title: "Endurance Peak", description: "Maximum hold times with proper form.", reps: 22, hold: 9, rest: 6 },
+            { day: 18, week: 3, title: "Consistency Focus", description: "Maintain your routine and stay committed.", reps: 22, hold: 9, rest: 6 },
+            { day: 19, week: 3, title: "Power Session", description: "High-intensity practice with full engagement.", reps: 25, hold: 9, rest: 6 },
+            { day: 20, week: 3, title: "Week 3 Peak", description: "Challenge yourself with maximum repetitions.", reps: 25, hold: 10, rest: 6 },
+            { day: 21, week: 3, title: "Active Recovery", description: "Moderate session to prepare for final week.", reps: 18, hold: 8, rest: 5 },
+            { day: 22, week: 4, title: "Final Week Push", description: "Enter the final week with maximum endurance and strength.", reps: 25, hold: 10, rest: 6 },
+            { day: 23, week: 4, title: "Excellence", description: "You're in the home stretch. Give it your all.", reps: 25, hold: 10, rest: 6 },
+            { day: 24, week: 4, title: "Master Level", description: "Advanced practice with full muscle control.", reps: 28, hold: 10, rest: 6 },
+            { day: 25, week: 4, title: "Peak Performance", description: "Maximum effort with perfect form.", reps: 28, hold: 10, rest: 5 },
+            { day: 26, week: 4, title: "Final Challenge", description: "Push through with determination.", reps: 30, hold: 10, rest: 5 },
+            { day: 27, week: 4, title: "Almost There", description: "Three days left. Stay strong!", reps: 30, hold: 10, rest: 5 },
+            { day: 28, week: 4, title: "Final Stretch", description: "Two more days. You've got this!", reps: 30, hold: 10, rest: 5 },
+            { day: 29, week: 4, title: "Last Push", description: "One more day after this. Finish strong!", reps: 30, hold: 10, rest: 5 },
+            { day: 30, week: 4, title: "Journey Complete! 🎉", description: "Congratulations! You've completed the 30-day journey. Maintain your strength!", reps: 30, hold: 10, rest: 5 }
+        ];
+
+        // Check authentication status
+        async function checkAuth() {
+            const { data: { session } } = await supabase.auth.getSession();
+            
+            if (session) {
+                currentUser = session.user;
+                document.getElementById('userEmail').textContent = currentUser.email;
+                document.getElementById('userInfo').style.display = 'flex';
+                await loadUserProgress();
+            } else {
+                document.getElementById('authModal').classList.add('active');
+            }
+        }
+
+        // Switch between login and signup tabs
+        function switchAuthTab(tab) {
+            const tabs = document.querySelectorAll('.auth-tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            
+            if (tab === 'login') {
+                tabs[0].classList.add('active');
+                document.getElementById('loginForm').style.display = 'flex';
+                document.getElementById('signupForm').style.display = 'none';
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('signupForm').style.display = 'flex';
+            }
+            
+            document.getElementById('authError').style.display = 'none';
+        }
+
+        // Handle login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            document.getElementById('loginBtnText').style.display = 'none';
+            document.getElementById('loginSpinner').style.display = 'inline-block';
+            
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email,
+                password
+            });
+            
+            document.getElementById('loginBtnText').style.display = 'inline';
+            document.getElementById('loginSpinner').style.display = 'none';
+            
+            if (error) {
+                document.getElementById('authError').textContent = error.message;
+                document.getElementById('authError').style.display = 'block';
+            } else {
+                currentUser = data.user;
+                document.getElementById('authModal').classList.remove('active');
+                document.getElementById('userEmail').textContent = currentUser.email;
+                document.getElementById('userInfo').style.display = 'flex';
+                await loadUserProgress();
+            }
+        });
+
+        // Handle signup
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            
+            document.getElementById('signupBtnText').style.display = 'none';
+            document.getElementById('signupSpinner').style.display = 'inline-block';
+            
+            const { data, error } = await supabase.auth.signUp({
+                email,
+                password,
+                options: {
+                    data: {
+                        display_name: name
+                    }
+                }
+            });
+            
+            document.getElementById('signupBtnText').style.display = 'inline';
+            document.getElementById('signupSpinner').style.display = 'none';
+            
+            if (error) {
+                document.getElementById('authError').textContent = error.message;
+                document.getElementById('authError').style.display = 'block';
+            } else {
+                // Create user stats record
+                await supabase.from('user_stats').insert({
+                    user_id: data.user.id,
+                    current_streak: 0,
+                    longest_streak: 0,
+                    total_days_completed: 0
+                });
+                
+                currentUser = data.user;
+                document.getElementById('authModal').classList.remove('active');
+                document.getElementById('userEmail').textContent = currentUser.email;
+                document.getElementById('userInfo').style.display = 'flex';
+                await loadUserProgress();
+            }
+        });
+
+        // Handle logout
+        async function handleLogout() {
+            await supabase.auth.signOut();
+            currentUser = null;
+            document.getElementById('userInfo').style.display = 'none';
+            document.getElementById('authModal').classList.add('active');
+            location.reload();
+        }
+
+        // Load user progress from database
+        async function loadUserProgress() {
+            if (!currentUser) return;
+            
+            // Load completed days
+            const { data: progress } = await supabase
+                .from('user_progress')
+                .select('*')
+                .eq('user_id', currentUser.id)
+                .eq('completed', true);
+            
+            // Load user stats
+            const { data: stats } = await supabase
+                .from('user_stats')
+                .select('*')
+                .eq('user_id', currentUser.id)
+                .single();
+            
+            // Update UI
+            if (stats) {
+                document.getElementById('daysCompleted').textContent = stats.total_days_completed;
+                document.getElementById('currentStreak').textContent = stats.current_streak;
+                document.getElementById('daysRemaining').textContent = 30 - stats.total_days_completed;
+                document.getElementById('progressText').textContent = `${stats.total_days_completed} of 30 days completed`;
+                
+                const progressPercent = (stats.total_days_completed / 30) * 100;
+                document.getElementById('progressBar').style.width = progressPercent + '%';
+            }
+            
+            // Generate program with completion status
+            generateProgram(progress || []);
+            generateCalendar(progress || []);
+        }
+
+        // Generate program cards
+        function generateProgram(completedDays) {
+            const grid = document.getElementById('programGrid');
+            grid.innerHTML = '';
+            
+            const completedDayNumbers = completedDays.map(d => d.day_number);
+            
+            exerciseProgram.forEach(day => {
+                const isCompleted = completedDayNumbers.includes(day.day);
+                const card = document.createElement('div');
+                card.className = `day-card ${isCompleted ? 'completed' : ''}`;
+                card.dataset.day = day.day;
+                card.dataset.week = day.week;
+                
+                card.innerHTML = `
+                    <div class="day-card-header">
+                        <div class="day-number">Day ${day.day}</div>
+                    </div>
+                    <div class="day-card-gif">
+                        <img src="https://via.placeholder.com/300x200/222222/${day.day % 2 === 0 ? 'a78bfa' : '5eead4'}?text=Day+${day.day}" alt="Day ${day.day} exercise">
+                    </div>
+                    <div class="day-card-content">
+                        <h3>${day.title}</h3>
+                        <p>${day.description}</p>
+                        <div class="exercise-stats">
+                            <div class="stat">
+                                <div class="stat-value">${day.reps}</div>
+                                <div class="stat-label">Reps</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${day.hold}s</div>
+                                <div class="stat-label">Hold</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${day.rest}s</div>
+                                <div class="stat-label">Rest</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => openExerciseModal(day));
+                grid.appendChild(card);
+            });
+        }
+
+        // Generate calendar
+        function generateCalendar(completedDays) {
+            const calendar = document.getElementById('calendar');
+            calendar.innerHTML = '';
+            
+            const completedDayNumbers = completedDays.map(d => d.day_number);
+            
             for (let i = 1; i <= 30; i++) {
                 const day = document.createElement('div');
                 day.className = 'calendar-day';
                 day.textContent = i;
                 
-                if (completedDays.includes(i)) {
+                if (completedDayNumbers.includes(i)) {
                     day.classList.add('completed');
                     day.textContent = '';
                 }
                 
-                if (i === today) {
-                    day.classList.add('today');
-                }
+                day.addEventListener('click', () => {
+                    document.getElementById('logDayNumber').value = i;
+                    document.querySelector('#tracker').scrollIntoView({ behavior: 'smooth' });
+                });
                 
                 calendar.appendChild(day);
             }
         }
+
+        // Open exercise modal
+        function openExerciseModal(day) {
+            currentDayForModal = day.day;
+            document.getElementById('modalTitle').textContent = `Day ${day.day}: ${day.title}`;
+            document.getElementById('modalHoldTime').textContent = `Tighten your pelvic floor muscles and hold for ${day.hold} seconds. Keep breathing normally—don't hold your breath.`;
+            document.getElementById('modalRestTime').textContent = `Fully relax your muscles for ${day.rest} seconds. This is just as important as the contraction.`;
+            document.getElementById('modalReps').textContent = `Complete ${day.reps} repetitions, maintaining proper form throughout.`;
+            document.getElementById('exerciseModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('exerciseModal').classList.remove('active');
+            currentDayForModal = null;
+        }
+
+        // Mark complete from modal
+        async function markCompleteFromModal() {
+            if (!currentDayForModal) return;
+            
+            document.getElementById('logDayNumber').value = currentDayForModal;
+            closeModal();
+            
+            // Scroll to log form
+            document.querySelector('#tracker').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Handle log form submission
+        document.getElementById('logForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!currentUser) {
+                alert('Please log in to track your progress');
+                return;
+            }
+            
+            const dayNumber = parseInt(document.getElementById('logDayNumber').value);
+            const duration = parseInt(document.getElementById('logDuration').value) || null;
+            const difficulty = document.getElementById('logDifficulty').value;
+            const notes = document.getElementById('logNotes').value || null;
+            
+            document.getElementById('logBtnText').style.display = 'none';
+            document.getElementById('logSpinner').style.display = 'inline-block';
+            
+            // Insert or update progress
+            const { error } = await supabase
+                .from('user_progress')
+                .upsert({
+                    user_id: currentUser.id,
+                    day_number: dayNumber,
+                    completed: true,
+                    completed_at: new Date().toISOString(),
+                    duration_minutes: duration,
+                    difficulty_level: difficulty,
+                    notes: notes
+                }, {
+                    onConflict: 'user_id,day_number'
+                });
+            
+            document.getElementById('logBtnText').style.display = 'inline';
+            document.getElementById('logSpinner').style.display = 'none';
+            
+            if (error) {
+                alert('Error logging session: ' + error.message);
+            } else {
+                alert('Great job! Day ' + dayNumber + ' marked as completed. Keep up the excellent work! 🎉');
+                document.getElementById('logForm').reset();
+                await loadUserProgress();
+            }
+        });
 
         // Filter program by week
         document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -1336,36 +1553,12 @@
             });
         });
 
-        // Open exercise modal
-        document.querySelectorAll('.day-card').forEach(card => {
-            card.addEventListener('click', function() {
-                const day = this.dataset.day;
-                const title = this.querySelector('h3').textContent;
-                document.getElementById('modalTitle').textContent = `Day ${day}: ${title}`;
-                document.getElementById('exerciseModal').classList.add('active');
-            });
+        // Close modal on outside click
+        document.getElementById('exerciseModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
         });
-
-        // Close modal
-        function closeModal() {
-            document.getElementById('exerciseModal').classList.remove('active');
-        }
-
-        // Mark complete
-        function markComplete() {
-            alert('Great job! Day marked as completed. Keep up the excellent work! 🎉');
-            closeModal();
-        }
-
-        // Form submission
-        document.getElementById('logForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Session logged successfully! Keep up the great work! 💪');
-            this.reset();
-        });
-
-        // Initialize
-        generateCalendar();
 
         // Smooth scroll for navigation
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1378,12 +1571,8 @@
             });
         });
 
-        // Close modal on outside click
-        document.getElementById('exerciseModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeModal();
-            }
-        });
+        // Initialize app
+        checkAuth();
     </script>
 </body>
 </html>
